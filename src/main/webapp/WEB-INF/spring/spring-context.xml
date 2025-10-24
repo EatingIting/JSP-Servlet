@@ -9,13 +9,22 @@
 		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
 		http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-	<!-- MVC 전용 컨텍스트: 컨트롤러 및 MVC 설정 -->
+    <!-- MVC 전용 컨텍스트: 컨트롤러 및 MVC 설정
+        @Controller 어노테이션이 붙어있는 클래스를 자동으로 객체 생성을 해준다.
+    -->
+    <context:component-scan base-package="com.example" />
 
-	<!-- 어노테이션 기반 MVC 설정 -->
+    <!-- 어노테이션 기반 MVC 설정 -->
+    <mvc:annotation-driven />
 
-	<!-- 정적 리소스 매핑 (/resources/** -> /resources/) -->
+    <!-- 정적 리소스 매핑 (/resources/** -> /resources/) -->
+    <mvc:resources mapping="/resources/**" location="/resources/" />
 
-	<!-- JSP ViewResolver 설정 -->
+    <!-- JSP ViewResolver 설정 -->
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" /> <!-- 객체를 의미함. 컨트롤러에서 반환되는 경로앞에 prefix를 붙임.-->
+        <property name="suffix" value=".jsp" /> <!-- 뒤에는 suffix를 붙임 -->
+    </bean>
 
 </beans>
 
